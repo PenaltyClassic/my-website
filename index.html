@@ -26,9 +26,10 @@ html{scroll-behavior:smooth}
 body{
  font-family:'Vazirmatn',Tahoma,sans-serif;
  background:
- radial-gradient(ellipse at 50% 0%,rgba(160,115,35,.15),transparent 55%),
- linear-gradient(rgba(5,5,5,.94),rgba(5,5,5,.98)),
- #080808;
+ radial-gradient(ellipse at 50% 0%,rgba(216,177,90,.20),transparent 60%),
+ radial-gradient(ellipse at 10% 55%,rgba(170,125,45,.07),transparent 45%),
+ radial-gradient(ellipse at 90% 85%,rgba(216,177,90,.08),transparent 45%),
+ linear-gradient(145deg,#100e09,#090909 55%,#100d07);
  color:#fff;
  min-height:100vh;
  overflow-x:hidden;
@@ -39,10 +40,17 @@ body:before{
  position:fixed;
  inset:0;
  pointer-events:none;
- z-index:-1;
+ z-index:0;
  background:
  radial-gradient(circle at 15% 30%,rgba(255,255,255,.025),transparent 25%),
- radial-gradient(circle at 85% 70%,rgba(216,177,90,.04),transparent 30%);
+ radial-gradient(circle at 85% 70%,rgba(216,177,90,.07),transparent 35%);
+ backdrop-filter:blur(8px);
+ -webkit-backdrop-filter:blur(8px);
+}
+
+header,nav,main,footer{
+ position:relative;
+ z-index:1;
 }
 
 button{font-family:inherit}
@@ -228,6 +236,62 @@ main{
  font-size:12px;
  line-height:2;
  text-align:center;
+}
+
+/* SHOP */
+
+.shop-intro{
+ text-align:center;
+ color:#aaa;
+ font-size:12px;
+ line-height:2.2;
+ margin:-8px 0 18px;
+}
+
+.shop-card{
+ display:block;
+ width:100%;
+ background:linear-gradient(145deg,#201c13,#111);
+ border:1px solid var(--border);
+ border-radius:15px;
+ padding:20px 14px;
+ margin-bottom:13px;
+ text-align:center;
+ cursor:pointer;
+ transition:.2s;
+}
+
+.shop-card:active{transform:scale(.97)}
+
+.shop-card h3{
+ color:var(--gold2);
+ font-size:16px;
+ margin-bottom:9px;
+}
+
+.shop-price{
+ color:#fff;
+ font-size:14px;
+ font-weight:800;
+}
+
+.shop-contact{
+ display:none;
+ margin-top:13px;
+ padding:12px;
+ background:#111;
+ border:1px solid var(--border);
+ border-radius:10px;
+ color:var(--gold2);
+ font-size:13px;
+}
+
+.shop-contact.show{display:block}
+
+.shop-contact a{
+ color:var(--gold2);
+ text-decoration:none;
+ font-weight:900;
 }
 
 /* LEAGUE FIXTURES */
@@ -517,6 +581,7 @@ footer strong{color:var(--gold)}
 <nav class="nav-wrap">
  <div class="nav" id="navigation">
   <button class="nav-btn active" data-page="home">صفحه اصلی</button>
+  <button class="nav-btn" data-page="shop">🛒 خرید گل</button>
   <button class="nav-btn" data-page="matches">بازی‌های لیگ</button>
   <button class="nav-btn" data-page="news">اخبار و اطلاعیه‌ها</button>
   <button class="nav-btn" data-page="honors">افتخارات</button>
@@ -554,7 +619,7 @@ footer strong{color:var(--gold)}
 
   <div class="stat-card">
    <div class="stat-icon">🥇</div>
-   <div class="stat-number">20</div>
+   <div class="stat-number">21</div>
    <div class="stat-label">مجموع قهرمانی‌ها</div>
   </div>
 
@@ -568,6 +633,53 @@ footer strong{color:var(--gold)}
 
  <div class="home-note">
   🏁 رقابت‌های لیگ در جریان است؛ برای مشاهده برنامه بازی‌ها وارد بخش بازی‌های لیگ شوید.
+ </div>
+
+</section>
+
+<!-- SHOP -->
+
+<section class="page" id="shop">
+
+ <h2 class="section-title">🛒 لیست خرید | PENALTY CLASSIC</h2>
+
+ <p class="shop-intro">
+  ⚽ پکیج‌های ویژه گل و سیو
+  <br>
+  برای مشاهده آیدی خرید، روی پکیج موردنظر کلیک کن.
+ </p>
+
+ <div class="shop-card" onclick="showShopContact(this)">
+  <h3>🥅 ۱ گل + ۱ سیو</h3>
+  <div class="shop-price">💰 ۲۰۰ سکه روبیکا</div>
+  <div class="shop-contact">
+   آیدی خرید:
+   <a href="https://rubika.ir/AbolfazlSiyavashi2" target="_blank" rel="noopener">
+    @AbolfazlSiyavashi2
+   </a>
+  </div>
+ </div>
+
+ <div class="shop-card" onclick="showShopContact(this)">
+  <h3>🥅 ۲ گل + ۱ سیو</h3>
+  <div class="shop-price">💰 ۲۵۰ سکه روبیکا</div>
+  <div class="shop-contact">
+   آیدی خرید:
+   <a href="https://rubika.ir/AbolfazlSiyavashi2" target="_blank" rel="noopener">
+    @AbolfazlSiyavashi2
+   </a>
+  </div>
+ </div>
+
+ <div class="shop-card" onclick="showShopContact(this)">
+  <h3>🥅 ۲ گل + ۲ سیو</h3>
+  <div class="shop-price">💰 ۳۰۰ سکه روبیکا</div>
+  <div class="shop-contact">
+   آیدی خرید:
+   <a href="https://rubika.ir/AbolfazlSiyavashi2" target="_blank" rel="noopener">
+    @AbolfazlSiyavashi2
+   </a>
+  </div>
  </div>
 
 </section>
@@ -658,9 +770,9 @@ footer strong{color:var(--gold)}
  <h2 class="section-title">📰 اخبار و اطلاعیه‌ها</h2>
 
  <div class="news-card">
-  <h3>🏆 قهرمانی صاعقه</h3>
+  <h3>🏆قهرمانی هیتلر</h3>
   <p>
-   صاعقه با کسب عنوان قهرمانی جدید، تعداد قهرمانی‌های خود را به ۶ رساند.
+    هیتلر با کسب این قهرمانی جدید، تعداد قهرمانی خودش را به عدد 2 رساند
   </p>
  </div>
 
@@ -699,7 +811,7 @@ footer strong{color:var(--gold)}
   <div class="honour-row"><span class="honour-name">🥈 ممد اکو</span><span class="honour-count">۲ قهرمانی</span></div>
   <div class="honour-row"><span class="honour-name">🏆 بارساسلون</span><span class="honour-count">۱ قهرمانی</span></div>
   <div class="honour-row"><span class="honour-name">🏆 مرد یخی</span><span class="honour-count">۱ قهرمانی</span></div>
-  <div class="honour-row"><span class="honour-name">🏆 هیتلر</span><span class="honour-count">۱ قهرمانی</span></div>
+  <div class="honour-row"><span class="honour-name">🏆 هیتلر</span><span class="honour-count">۲ قهرمانی</span></div>
   <div class="honour-row"><span class="honour-name">🏆 اسی تورک</span><span class="honour-count">۱ قهرمانی</span></div>
   <div class="honour-row"><span class="honour-name">🏆 کینگ دنی</span><span class="honour-count">۱ قهرمانی</span></div>
   <div class="honour-row"><span class="honour-name">🏆 ممد گواردیولا</span><span class="honour-count">۱ قهرمانی</span></div>
@@ -713,105 +825,9 @@ footer strong{color:var(--gold)}
   <div class="honour-heading">🥈 نایب‌قهرمانی‌ها</div>
 
   <div class="honour-row"><span class="honour-name">🥈 کینگ آسانی</span><span class="honour-count">۱ نایب‌قهرمانی</span></div>
-  <div class="honour-row"><span class="honour-name">🥈 بارساسلون</span><span class="honour-count">۱ نایب‌قهرمانی</span></div>
+  <div class="honour-row"><span class="honour-name">🥈 بارساسلون</span><span class="honour-count">۲ نایب‌قهرمانی</span></div>
   <div class="honour-row"><span class="honour-name">🥈 صاعقه</span><span class="honour-count">۱ نایب‌قهرمانی</span></div>
   <div class="honour-row"><span class="honour-name">🥈 کینگ دنی</span><span class="honour-count">۱ نایب‌قهرمانی</span></div>
   <div class="honour-row"><span class="honour-name">🥈 کینگ سامان</span><span class="honour-count">۱ نایب‌قهرمانی</span></div>
   <div class="honour-row"><span class="honour-name">🥈 ابول کوشکی</span><span class="honour-count">۲ نایب‌قهرمانی</span></div>
-  <div class="honour-row"><span class="honour-name">🥈 ممد گواردیولا</span><span class="honour-count">۱ نایب‌قهرمانی</span></div>
-  <div class="honour-row"><span class="honour-name">🥈 ممد اکو</span><span class="honour-count">۱ نایب‌قهرمانی</span></div>
-  <div class="honour-row"><span class="honour-name">🥈 هیتلر</span><span class="honour-count">۱ نایب‌قهرمانی</span></div>
-
- </div>
-
- <div class="honour-summary">
-
-  <div class="summary-card">
-   <div class="summary-number">۲۰</div>
-   <div class="summary-label">مجموع قهرمانی‌ها</div>
-  </div>
-
-  <div class="summary-card">
-   <div class="summary-number">۱۰</div>
-   <div class="summary-label">مجموع نایب‌قهرمانی‌ها</div>
-  </div>
-
- </div>
-
- <div class="record">
-  👑 بیشترین قهرمانی:
-  <strong>صاعقه با ۶ عنوان قهرمانی</strong>
- </div>
-
-</section>
-
-<!-- MANAGEMENT -->
-
-<section class="page" id="management">
-
- <h2 class="section-title">⚜️ مدیریت لیگ</h2>
-
- <div class="manager-card">
-  <div class="manager-icon">👑</div>
-  <h2>ZODIAC</h2>
-  <p>مدیریت و برگزارکننده PENALTY CLASSIC</p>
- </div>
-
- <a class="social-link" href="https://rubika.ir/Zodiac_classic" target="_blank" rel="noopener">
-  ⚜️ مدیریت زودیاک | @Zodiac_classic
- </a>
-
- <a class="social-link" href="https://rubika.ir/League_MajaZi_Classic" target="_blank" rel="noopener">
-  📲 کانال اصلی لیگ | @League_MajaZi_Classic
- </a>
-
-</section>
-
-</main>
-
-<footer>
- <strong>PENALTY CLASSIC</strong>
- <div style="margin-top:7px">POWERED BY ZODIAC</div>
-</footer>
-
-<script>
-const navButtons = document.querySelectorAll('.nav-btn');
-const pages = document.querySelectorAll('.page');
-
-navButtons.forEach(button => {
- button.addEventListener('click', () => {
-
-  const target = button.dataset.page;
-
-  navButtons.forEach(item => item.classList.remove('active'));
-  pages.forEach(page => page.classList.remove('active'));
-
-  button.classList.add('active');
-
-  const selectedPage = document.getElementById(target);
-
-  if(selectedPage){
-   selectedPage.classList.remove('active');
-
-   requestAnimationFrame(() => {
-    selectedPage.classList.add('active');
-   });
-  }
-
-  button.scrollIntoView({
-   behavior:'smooth',
-   block:'nearest',
-   inline:'center'
-  });
-
-  window.scrollTo({
-   top:0,
-   behavior:'smooth'
-  });
- });
-});
-</script>
-
-</body>
-                            </html>
-                            
+  <div class="honour-row"><span class="honour-name">🥈 ممد گواردیولا</span><
