@@ -792,7 +792,104 @@ footer strong{color:var(--gold)}
 
  <div class="honour-section">
   <div class="honour-heading">🥇 قهرمانی‌ها</div>
-     }
+  <div class="honour-row"><span class="honour-name">🥇 صاعقه</span><span class="honour-count">۶ قهرمانی</span></div>
+  <div class="honour-row"><span class="honour-name">🥈 ممد آسانی</span><span class="honour-count">۲ قهرمانی</span></div>
+  <div class="honour-row"><span class="honour-name">🥈 زودیاک</span><span class="honour-count">۲ قهرمانی</span></div>
+<div class="honour-row"><span class="honour-name">🥈 ممد اکو</span><span class="honour-count">۲ قهرمانی</span></div>
+<div class="honour-row"><span class="honour-name">🏆 بارساسلون</span><span class="honour-count">۱ قهرمانی</span></div>
+<div class="honour-row"><span class="honour-name">🏆 مرد یخی</span><span class="honour-count">۱ قهرمانی</span></div>
+<div class="honour-row"><span class="honour-name">🏆 هیتلر</span><span class="honour-count">۲ قهرمانی</span></div>
+<div class="honour-row"><span class="honour-name">🏆 اسی تورک</span><span class="honour-count">۱ قهرمانی</span></div>
+<div class="honour-row"><span class="honour-name">🏆 کینگ دنی</span><span class="honour-count">۱ قهرمانی</span></div>
+<div class="honour-row"><span class="honour-name">🏆 ممد گواردیولا</span><span class="honour-count">۱ قهرمانی</span></div>
+<div class="honour-row"><span class="honour-name">🏆 پائولو</span><span class="honour-count">۱ قهرمانی</span></div>
+<div class="honour-row"><span class="honour-name">🏆 کینگ سامان</span><span class="honour-count">۱ قهرمانی</span></div>
+</div>
+
+<div class="honour-section">
+ <div class="honour-heading">🥈 نایب‌قهرمانی‌ها</div>
+ <div class="honour-row"><span class="honour-name">🥈 کینگ آسانی</span><span class="honour-count">۱ نایب‌قهرمانی</span></div>
+ <div class="honour-row"><span class="honour-name">🥈 بارساسلون</span><span class="honour-count">۲ نایب‌قهرمانی</span></div>
+ <div class="honour-row"><span class="honour-name">🥈 صاعقه</span><span class="honour-count">۱ نایب‌قهرمانی</span></div>
+ <div class="honour-row"><span class="honour-name">🥈 کینگ دنی</span><span class="honour-count">۱ نایب‌قهرمانی</span></div>
+ <div class="honour-row"><span class="honour-name">🥈 کینگ سامان</span><span class="honour-count">۱ نایب‌قهرمانی</span></div>
+ <div class="honour-row"><span class="honour-name">🥈 ابول کوشکی</span><span class="honour-count">۲ نایب‌قهرمانی</span></div>
+ <div class="honour-row"><span class="honour-name">🥈 ممد گواردیولا</span><span class="honour-count">۱ نایب‌قهرمانی</span></div>
+ <div class="honour-row"><span class="honour-name">🥈 ممد اکو</span><span class="honour-count">۱ نایب‌قهرمانی</span></div>
+ <div class="honour-row"><span class="honour-name">🥈 هیتلر</span><span class="honour-count">۱ نایب‌قهرمانی</span></div>
+</div>
+
+<div class="honour-summary">
+ <div class="summary-card">
+  <div class="summary-number">۲۱</div>
+  <div class="summary-label">مجموع قهرمانی‌ها</div>
+ </div>
+ <div class="summary-card">
+  <div class="summary-number">۱۱</div>
+  <div class="summary-label">مجموع نایب‌قهرمانی‌ها</div>
+ </div>
+</div>
+
+<div class="record">
+ 👑 بیشترین قهرمانی:
+ <strong>صاعقه با ۶ عنوان قهرمانی</strong>
+</div>
+</section>
+
+<!-- MANAGEMENT -->
+
+<section class="page" id="management">
+ <h2 class="section-title">⚜️ مدیریت لیگ</h2>
+
+ <div class="manager-card">
+  <div class="manager-icon">👑</div>
+  <h2>ZODIAC</h2>
+  <p>مدیریت و برگزارکننده PENALTY CLASSIC</p>
+ </div>
+
+ <a class="social-link" href="https://rubika.ir/Zodiac_classic" target="_blank" rel="noopener">
+  ⚜️ مدیریت زودیاک | @AbolfazlSiyavashi2
+ </a>
+
+ <a class="social-link" href="https://rubika.ir/League_MajaZi_Classic" target="_blank" rel="noopener">
+  📲 کانال اصلی لیگ | @League_MajaZi_Classic
+ </a>
+</section>
+
+</main>
+
+<footer>
+ <strong>PENALTY CLASSIC</strong>
+ <div style="margin-top:7px">POWERED BY ZODIAC</div>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+ const navButtons = document.querySelectorAll(".nav-btn");
+ const pages = document.querySelectorAll(".page");
+
+ function openPage(pageId) {
+
+  pages.forEach(function(page) {
+   page.classList.remove("active");
+  });
+  
+
+  navButtons.forEach(function(button) {
+   button.classList.remove("active");
+  });
+
+  const selectedPage = document.getElementById(pageId);
+
+  if (selectedPage) {
+   selectedPage.classList.add("active");
+  }
+
+  navButtons.forEach(function(button) {
+   if (button.dataset.page === pageId) {
+    button.classList.add("active");
+   }
   });
 
   window.scrollTo({
@@ -816,5 +913,4 @@ function showShopContact(card) {
 </script>
 
 </body>
- </html>
-  
+</html>
