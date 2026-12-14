@@ -725,34 +725,174 @@ footer strong{color:var(--gold)}
 
 <!-- LEAGUE TABLE -->
 
-<section class="page" id="table">
 
- <h2 class="section-title">📊 جدول لیگ</h2>
+<div class="league-container" dir="rtl">
+  <h2 class="league-title">📊 جدول لیگ</h2>
 
- <div class="table-wrapper">
   <table class="league-table">
-   <thead>
-    <tr>
-     <th>رتبه</th>
-     <th>نام تیم</th>
-     <th>بازی</th>
-     <th>امتیاز</th>
-     <th>تفاضل</th>
-    </tr>
-   </thead>
+    <thead>
+      <tr>
+        <th>رتبه</th>
+        <th>نام تیم</th>
+        <th>بازی</th>
+        <th>امتیاز</th>
+        <th>تفاضل</th>
+      </tr>
+    </thead>
 
-   <tbody>
-    <tr><td>۱</td><td>پرسپولیس</td><td>۰</td><td>۰</td><td>۰</td></tr>
-    <tr><td>۲</td><td>استقلال</td><td>۰</td><td>۰</td><td>۰</td></tr>
-    <tr><td>۳</td><td>گل گهر</td></td><td>۰</td><td>۰</td><td>۰</td></tr>
-    <tr><td>۴</td><td>تراکتور</td><td>۰</td><td>۰</td><td>۰</td></tr>
-    <tr><td>۵</td><td>فولاد</td><td>۰</td><td>۰</td><td>۰</td></tr>
-    <tr><td>۶</td><td>ملوان</td><td>۰</td><td>۰</td><td>۰</td></tr>
-    <tr><td>۷</td><td>نساجی</td><td>۰</td><td>۰</td><td>۰</td></tr>
-    <tr><td>۸</td><td>آلومینیوم</td><td>۰</td><td>۰</td><td>۰</td></tr>
-   </tbody>
+    <tbody>
+      <tr>
+        <td>۱</td>
+        <td>پرسپولیس</td>
+        <td>۰</td>
+        <td>۰</td>
+        <td>۰</td>
+      </tr>
+      <tr>
+        <td>۲</td>
+        <td>استقلال</td>
+        <td>۰</td>
+        <td>۰</td>
+        <td>۰</td>
+      </tr>
+      <tr>
+        <td>۳</td>
+        <td>گل گهر</td>
+        <td>۰</td>
+        <td>۰</td>
+        <td>۰</td>
+      </tr>
+      <tr>
+        <td>۴</td>
+        <td>تراکتور</td>
+        <td>۰</td>
+        <td>۰</td>
+        <td>۰</td>
+      </tr>
+      <tr>
+        <td>۵</td>
+        <td>فولاد</td>
+        <td>۰</td>
+        <td>۰</td>
+        <td>۰</td>
+      </tr>
+      <tr>
+        <td>۶</td>
+        <td>ملوان</td>
+        <td>۰</td>
+        <td>۰</td>
+        <td>۰</td>
+      </tr>
+      <tr>
+        <td>۷</td>
+        <td>نساجی</td>
+        <td>۰</td>
+        <td>۰</td>
+        <td>۰</td>
+      </tr>
+      <tr>
+        <td>۸</td>
+        <td>آلومینیوم</td>
+        <td>۰</td>
+        <td>۰</td>
+        <td>۰</td>
+      </tr>
+    </tbody>
   </table>
- </div>
+</div>
+
+<style>
+.league-container {
+  width: 100%;
+  color: #f5e2a5;
+  font-family: inherit;
+}
+
+.league-title {
+  color: #e8cf8b;
+  font-size: 24px;
+  margin-bottom: 25px;
+  text-align: right;
+}
+
+.league-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #171715;
+  text-align: center;
+}
+
+.league-table thead {
+  background: linear-gradient(
+    135deg,
+    #c4a052,
+    #dfc17b,
+    #c4a052
+  );
+}
+
+.league-table th {
+  padding: 22px 10px;
+  color: #fff8e6;
+  font-weight: 800;
+  font-size: 15px;
+  background: transparent;
+  border: none;
+  position: relative;
+}
+
+.league-table th:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 25%;
+  height: 50%;
+  width: 1px;
+  background: rgba(255,255,255,0.2);
+}
+
+.league-table td {
+  padding: 23px 10px;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-bottom: 1px solid rgba(255,255,255,0.025);
+}
+
+.league-table tbody tr:nth-child(odd) {
+  background: #171717;
+}
+
+.league-table tbody tr:nth-child(even) {
+  background: #20201d;
+}
+
+.league-table tbody tr:hover {
+  background: #29251b;
+  transition: 0.25s;
+}
+
+.league-table tbody td:first-child {
+  color: #d6b66c;
+  font-weight: 800;
+}
+
+.league-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+@media (max-width: 480px) {
+  .league-table th,
+  .league-table td {
+    padding: 18px 5px;
+    font-size: 13px;
+  }
+}
+</style>
+ 
 
  <div class="table-note">
   🏆 جدول رده‌بندی PENALTY CLASSIC
