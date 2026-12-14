@@ -48,8 +48,14 @@ body:before{
  -webkit-backdrop-filter:blur(8px);
 }
 
-header,nav,main,footer{position:relative;z-index:1}
+header,nav,main,footer{
+ position:relative;
+ z-index:1;
+}
+
 button{font-family:inherit}
+
+/* HEADER */
 
 header{
  padding:28px 16px 18px;
@@ -112,7 +118,7 @@ header{
  font-size:12px;
  font-weight:700;
  cursor:pointer;
- transition:background .25s ease,color .25s ease,border .25s ease,transform .25s ease;
+ transition:.25s;
  white-space:nowrap;
 }
 
@@ -136,6 +142,7 @@ main{
 
 .page{
  display:none;
+ width:100%;
  animation:pageIn .38s ease both;
 }
 
@@ -337,7 +344,22 @@ main{
 
 /* LEAGUE TABLE */
 
+.league-container{
+ width:100%;
+ color:#f5e2a5;
+ font-family:inherit;
+}
+
+.league-title{
+ color:#e8cf8b;
+ font-size:22px;
+ margin-bottom:20px;
+ text-align:right;
+ font-weight:900;
+}
+
 .table-wrapper{
+ width:100%;
  overflow-x:auto;
  border:1px solid var(--border);
  border-radius:16px;
@@ -347,29 +369,27 @@ main{
 
 .league-table{
  width:100%;
+ min-width:340px;
  border-collapse:collapse;
  text-align:center;
- min-width:340px;
 }
 
 .league-table th{
  background:linear-gradient(135deg,#e4c477,#a77b2d);
  color:#17120a;
- padding:15px 8px;
- font-size:12px;
+ padding:17px 8px;
+ font-size:13px;
  font-weight:900;
  white-space:nowrap;
 }
 
 .league-table td{
- padding:15px 8px;
+ padding:17px 8px;
  font-size:13px;
  font-weight:700;
  color:#eee;
  border-bottom:1px solid rgba(255,255,255,.06);
 }
-
-.league-table tr:last-child td{border-bottom:none}
 
 .league-table tbody tr:nth-child(even){
  background:rgba(216,177,90,.045);
@@ -397,6 +417,10 @@ main{
 
 .league-table td:nth-child(5){
  color:#aaa;
+}
+
+.league-table tbody tr:last-child td{
+ border-bottom:none;
 }
 
 .table-note{
@@ -532,6 +556,8 @@ main{
 
 .social-link:active{background:#282216}
 
+/* FOOTER */
+
 footer{
  text-align:center;
  padding:20px 10px;
@@ -549,6 +575,14 @@ footer strong{color:var(--gold)}
  .nav{justify-content:center}
  .nav-btn{padding:11px 18px}
  .honour-section{padding:20px}
+}
+
+@media(max-width:480px){
+ .league-table th,
+ .league-table td{
+  padding:15px 5px;
+  font-size:12px;
+ }
 }
 
 @media(prefers-reduced-motion:reduce){
@@ -571,13 +605,13 @@ footer strong{color:var(--gold)}
 
 <nav class="nav-wrap">
  <div class="nav" id="navigation">
-  <button class="nav-btn active" data-page="home">🏠صفحه اصلی</button>
+  <button class="nav-btn active" data-page="home">🏠 صفحه اصلی</button>
   <button class="nav-btn" data-page="shop">🛒 خرید گل</button>
-  <button class="nav-btn" data-page="matches">🎖️بازی‌های لیگ</button>
+  <button class="nav-btn" data-page="matches">🎖️ بازی‌های لیگ</button>
   <button class="nav-btn" data-page="table">📊 جدول لیگ</button>
-  <button class="nav-btn" data-page="news">📢اخبار و اطلاعیه‌ها</button>
-  <button class="nav-btn" data-page="honors">🥇افتخارات</button>
-  <button class="nav-btn" data-page="management">📱مدیریت</button>
+  <button class="nav-btn" data-page="news">📢 اخبار و اطلاعیه‌ها</button>
+  <button class="nav-btn" data-page="honors">🥇 افتخارات</button>
+  <button class="nav-btn" data-page="management">📱 مدیریت</button>
  </div>
 </nav>
 
@@ -586,6 +620,7 @@ footer strong{color:var(--gold)}
 <!-- HOME -->
 
 <section class="page active" id="home">
+
  <div class="hero">
   <div class="hero-icon">⚽</div>
   <h1>به پنالتی کلاسیک خوش آمدید</h1>
@@ -598,16 +633,19 @@ footer strong{color:var(--gold)}
    <div class="stat-number">8</div>
    <div class="stat-label">تعداد تیم‌ها</div>
   </div>
+
   <div class="stat-card">
    <div class="stat-icon">🏆</div>
    <div class="stat-number" style="font-size:18px">لیگ برتر ایران</div>
    <div class="stat-label">عنوان لیگ</div>
   </div>
+
   <div class="stat-card">
    <div class="stat-icon">🥇</div>
    <div class="stat-number">21</div>
    <div class="stat-label">مجموع قهرمانی‌ها</div>
   </div>
+
   <div class="stat-card">
    <div class="stat-icon">👑</div>
    <div class="stat-number">6</div>
@@ -618,12 +656,15 @@ footer strong{color:var(--gold)}
  <div class="home-note">
   🏁 رقابت‌های لیگ در جریان است؛ برای مشاهده برنامه بازی‌ها وارد بخش بازی‌های لیگ شوید.
  </div>
+
 </section>
 
 <!-- SHOP -->
 
 <section class="page" id="shop">
+
  <h2 class="section-title">🛒 لیست خرید | PENALTY CLASSIC</h2>
+
  <p class="shop-intro">
   ⚽ پکیج‌های ویژه گل و سیو
   <br>
@@ -656,16 +697,18 @@ footer strong{color:var(--gold)}
    <a href="https://rubika.ir/AbolfazlSiyavashi2" target="_blank" rel="noopener">@AbolfazlSiyavashi2</a>
   </div>
  </div>
+
 </section>
 
 <!-- LEAGUE MATCHES -->
 
 <section class="page" id="matches">
+
  <h2 class="section-title">⚽ بازی‌های لیگ</h2>
 
  <div class="week-card">
   <div class="week-title">هفته اول</div>
-  <div class="fixture"><span class="fixture-team">‌‌تراکتور</span><span class="fixture-vs">VS</span><span class="fixture-team">ذوب‌آهن</span></div>
+  <div class="fixture"><span class="fixture-team">تراکتور</span><span class="fixture-vs">VS</span><span class="fixture-team">ذوب‌آهن</span></div>
   <div class="fixture"><span class="fixture-team">آلومینیوم</span><span class="fixture-vs">VS</span><span class="fixture-team">استقلال</span></div>
   <div class="fixture"><span class="fixture-team">ملوان</span><span class="fixture-vs">VS</span><span class="fixture-team">فولاد</span></div>
   <div class="fixture"><span class="fixture-team">پرسپولیس</span><span class="fixture-vs">VS</span><span class="fixture-team">گل‌گهر</span></div>
@@ -721,193 +764,62 @@ footer strong{color:var(--gold)}
   <div class="playoff-label">GRAND FINAL</div>
   <div class="playoff-teams"><span class="question-mark">؟</span><span class="playoff-vs">VS</span><span class="question-mark">؟</span></div>
  </div>
+
 </section>
 
-<!-- LEAGUE TABLE -->
+<!-- LEAGUE TABLE: INDEPENDENT PAGE -->
 
+<section class="page" id="table">
 
-<div class="league-container" dir="rtl">
+ <div class="league-container" dir="rtl">
+
   <h2 class="league-title">📊 جدول لیگ</h2>
 
-  <table class="league-table">
+  <div class="table-wrapper">
+   <table class="league-table">
+
     <thead>
-      <tr>
-        <th>رتبه</th>
-        <th>نام تیم</th>
-        <th>بازی</th>
-        <th>امتیاز</th>
-        <th>تفاضل</th>
-      </tr>
+     <tr>
+      <th>رتبه</th>
+      <th>نام تیم</th>
+      <th>بازی</th>
+      <th>امتیاز</th>
+      <th>تفاضل</th>
+     </tr>
     </thead>
 
     <tbody>
-      <tr>
-        <td>۱</td>
-        <td>پرسپولیس</td>
-        <td>۰</td>
-        <td>۰</td>
-        <td>۰</td>
-      </tr>
-      <tr>
-        <td>۲</td>
-        <td>استقلال</td>
-        <td>۰</td>
-        <td>۰</td>
-        <td>۰</td>
-      </tr>
-      <tr>
-        <td>۳</td>
-        <td>گل گهر</td>
-        <td>۰</td>
-        <td>۰</td>
-        <td>۰</td>
-      </tr>
-      <tr>
-        <td>۴</td>
-        <td>تراکتور</td>
-        <td>۰</td>
-        <td>۰</td>
-        <td>۰</td>
-      </tr>
-      <tr>
-        <td>۵</td>
-        <td>فولاد</td>
-        <td>۰</td>
-        <td>۰</td>
-        <td>۰</td>
-      </tr>
-      <tr>
-        <td>۶</td>
-        <td>ملوان</td>
-        <td>۰</td>
-        <td>۰</td>
-        <td>۰</td>
-      </tr>
-      <tr>
-        <td>۷</td>
-        <td>نساجی</td>
-        <td>۰</td>
-        <td>۰</td>
-        <td>۰</td>
-      </tr>
-      <tr>
-        <td>۸</td>
-        <td>آلومینیوم</td>
-        <td>۰</td>
-        <td>۰</td>
-        <td>۰</td>
-      </tr>
+     <tr><td>۱</td><td>پرسپولیس</td><td>۰</td><td>۰</td><td>۰</td></tr>
+     <tr><td>۲</td><td>استقلال</td><td>۰</td><td>۰</td><td>۰</td></tr>
+     <tr><td>۳</td><td>گل گهر</td><td>۰</td><td>۰</td><td>۰</td></tr>
+     <tr><td>۴</td><td>تراکتور</td><td>۰</td><td>۰</td><td>۰</td></tr>
+     <tr><td>۵</td><td>فولاد</td><td>۰</td><td>۰</td><td>۰</td></tr>
+     <tr><td>۶</td><td>ملوان</td><td>۰</td><td>۰</td><td>۰</td></tr>
+     <tr><td>۷</td><td>نساجی</td><td>۰</td><td>۰</td><td>۰</td></tr>
+     <tr><td>۸</td><td>آلومینیوم</td><td>۰</td><td>۰</td><td>۰</td></tr>
     </tbody>
-  </table>
-</div>
 
-<style>
-.league-container {
-  width: 100%;
-  color: #f5e2a5;
-  font-family: inherit;
-}
+   </table>
+  </div>
 
-.league-title {
-  color: #e8cf8b;
-  font-size: 24px;
-  margin-bottom: 25px;
-  text-align: right;
-}
+  <div class="table-note">
+   🏆 جدول رده‌بندی PENALTY CLASSIC
+   <br>
+   آمار تیم‌ها با توجه به نتایج مسابقات به‌روزرسانی می‌شود.
+  </div>
 
-.league-table {
-  width: 100%;
-  border-collapse: separate;
-  border-spacing: 0;
-  overflow: hidden;
-  border-radius: 22px;
-  background: #171715;
-  text-align: center;
-}
-
-.league-table thead {
-  background: linear-gradient(
-    135deg,
-    #c4a052,
-    #dfc17b,
-    #c4a052
-  );
-}
-
-.league-table th {
-  padding: 22px 10px;
-  color: #fff8e6;
-  font-weight: 800;
-  font-size: 15px;
-  background: transparent;
-  border: none;
-  position: relative;
-}
-
-.league-table th:not(:last-child)::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 25%;
-  height: 50%;
-  width: 1px;
-  background: rgba(255,255,255,0.2);
-}
-
-.league-table td {
-  padding: 23px 10px;
-  font-size: 16px;
-  font-weight: 600;
-  border: none;
-  border-bottom: 1px solid rgba(255,255,255,0.025);
-}
-
-.league-table tbody tr:nth-child(odd) {
-  background: #171717;
-}
-
-.league-table tbody tr:nth-child(even) {
-  background: #20201d;
-}
-
-.league-table tbody tr:hover {
-  background: #29251b;
-  transition: 0.25s;
-}
-
-.league-table tbody td:first-child {
-  color: #d6b66c;
-  font-weight: 800;
-}
-
-.league-table tbody tr:last-child td {
-  border-bottom: none;
-}
-
-@media (max-width: 480px) {
-  .league-table th,
-  .league-table td {
-    padding: 18px 5px;
-    font-size: 13px;
-  }
-}
-</style>
- 
-
- <div class="table-note">
-  🏆 جدول رده‌بندی PENALTY CLASSIC
-  <br>
-  آمار تیم‌ها با توجه به نتایج مسابقات به‌روزرسانی می‌شود.
  </div>
+
 </section>
 
 <!-- NEWS -->
 
 <section class="page" id="news">
+
  <h2 class="section-title">📰 اخبار و اطلاعیه‌ها</h2>
 
  <div class="news-card">
-  <h3>🏆قهرمانی هیتلر</h3>
+  <h3>🏆 قهرمانی هیتلر</h3>
   <p>هیتلر با کسب این قهرمانی جدید، تعداد قهرمانی خودش را به عدد 2 رساند</p>
  </div>
 
@@ -920,11 +832,14 @@ footer strong{color:var(--gold)}
   <h3>👑 نزدیک شدن به مرحله نهایی</h3>
   <p>رقابت برای صعود به مرحله نیمه‌نهایی و رسیدن به فینال ادامه دارد.</p>
  </div>
+
 </section>
 
 <!-- HONOURS -->
 
+
 <section class="page" id="honors">
+
  <div class="honour-hero">
   <h2>🏆 HONOURS LIST</h2>
   <p>PENALTY CLASSIC</p>
@@ -932,53 +847,58 @@ footer strong{color:var(--gold)}
 
  <div class="honour-section">
   <div class="honour-heading">🥇 قهرمانی‌ها</div>
+
   <div class="honour-row"><span class="honour-name">🥇 صاعقه</span><span class="honour-count">۶ قهرمانی</span></div>
   <div class="honour-row"><span class="honour-name">🥈 ممد آسانی</span><span class="honour-count">۲ قهرمانی</span></div>
   <div class="honour-row"><span class="honour-name">🥈 زودیاک</span><span class="honour-count">۲ قهرمانی</span></div>
-<div class="honour-row"><span class="honour-name">🥈 ممد اکو</span><span class="honour-count">۲ قهرمانی</span></div>
-<div class="honour-row"><span class="honour-name">🏆 بارساسلون</span><span class="honour-count">۱ قهرمانی</span></div>
-<div class="honour-row"><span class="honour-name">🏆 مرد یخی</span><span class="honour-count">۱ قهرمانی</span></div>
-<div class="honour-row"><span class="honour-name">🏆 هیتلر</span><span class="honour-count">۲ قهرمانی</span></div>
-<div class="honour-row"><span class="honour-name">🏆 اسی تورک</span><span class="honour-count">۱ قهرمانی</span></div>
-<div class="honour-row"><span class="honour-name">🏆 کینگ دنی</span><span class="honour-count">۱ قهرمانی</span></div>
-<div class="honour-row"><span class="honour-name">🏆 ممد گواردیولا</span><span class="honour-count">۱ قهرمانی</span></div>
-<div class="honour-row"><span class="honour-name">🏆 پائولو</span><span class="honour-count">۱ قهرمانی</span></div>
-<div class="honour-row"><span class="honour-name">🏆 کینگ سامان</span><span class="honour-count">۱ قهرمانی</span></div>
-</div>
-
-<div class="honour-section">
- <div class="honour-heading">🥈 نایب‌قهرمانی‌ها</div>
- <div class="honour-row"><span class="honour-name">🥈 کینگ آسانی</span><span class="honour-count">۱ نایب‌قهرمانی</span></div>
- <div class="honour-row"><span class="honour-name">🥈 بارساسلون</span><span class="honour-count">۲ نایب‌قهرمانی</span></div>
- <div class="honour-row"><span class="honour-name">🥈 صاعقه</span><span class="honour-count">۱ نایب‌قهرمانی</span></div>
- <div class="honour-row"><span class="honour-name">🥈 کینگ دنی</span><span class="honour-count">۱ نایب‌قهرمانی</span></div>
- <div class="honour-row"><span class="honour-name">🥈 کینگ سامان</span><span class="honour-count">۱ نایب‌قهرمانی</span></div>
- <div class="honour-row"><span class="honour-name">🥈 ابول کوشکی</span><span class="honour-count">۲ نایب‌قهرمانی</span></div>
- <div class="honour-row"><span class="honour-name">🥈 ممد گواردیولا</span><span class="honour-count">۱ نایب‌قهرمانی</span></div>
- <div class="honour-row"><span class="honour-name">🥈 ممد اکو</span><span class="honour-count">۱ نایب‌قهرمانی</span></div>
- <div class="honour-row"><span class="honour-name">🥈 هیتلر</span><span class="honour-count">۱ نایب‌قهرمانی</span></div>
-</div>
-
-<div class="honour-summary">
- <div class="summary-card">
-  <div class="summary-number">۲۱</div>
-  <div class="summary-label">مجموع قهرمانی‌ها</div>
+  <div class="honour-row"><span class="honour-name">🥈 ممد اکو</span><span class="honour-count">۲ قهرمانی</span></div>
+  <div class="honour-row"><span class="honour-name">🏆 بارساسلون</span><span class="honour-count">۱ قهرمانی</span></div>
+  <div class="honour-row"><span class="honour-name">🏆 مرد یخی</span><span class="honour-count">۱ قهرمانی</span></div>
+  <div class="honour-row"><span class="honour-name">🏆 هیتلر</span><span class="honour-count">۲ قهرمانی</span></div>
+  <div class="honour-row"><span class="honour-name">🏆 اسی تورک</span><span class="honour-count">۱ قهرمانی</span></div>
+  <div class="honour-row"><span class="honour-name">🏆 کینگ دنی</span><span class="honour-count">۱ قهرمانی</span></div>
+  <div class="honour-row"><span class="honour-name">🏆 ممد گواردیولا</span><span class="honour-count">۱ قهرمانی</span></div>
+  <div class="honour-row"><span class="honour-name">🏆 پائولو</span><span class="honour-count">۱ قهرمانی</span></div>
+  <div class="honour-row"><span class="honour-name">🏆 کینگ سامان</span><span class="honour-count">۱ قهرمانی</span></div>
  </div>
- <div class="summary-card">
-  <div class="summary-number">۱۱</div>
-  <div class="summary-label">مجموع نایب‌قهرمانی‌ها</div>
- </div>
-</div>
 
-<div class="record">
- 👑 بیشترین قهرمانی:
- <strong>صاعقه با ۶ عنوان قهرمانی</strong>
-</div>
+ <div class="honour-section">
+  <div class="honour-heading">🥈 نایب‌قهرمانی‌ها</div>
+
+  <div class="honour-row"><span class="honour-name">🥈 کینگ آسانی</span><span class="honour-count">۱ نایب‌قهرمانی</span></div>
+  <div class="honour-row"><span class="honour-name">🥈 بارساسلون</span><span class="honour-count">۲ نایب‌قهرمانی</span></div>
+  <div class="honour-row"><span class="honour-name">🥈 صاعقه</span><span class="honour-count">۱ نایب‌قهرمانی</span></div>
+  <div class="honour-row"><span class="honour-name">🥈 کینگ دنی</span><span class="honour-count">۱ نایب‌قهرمانی</span></div>
+  <div class="honour-row"><span class="honour-name">🥈 کینگ سامان</span><span class="honour-count">۱ نایب‌قهرمانی</span></div>
+  <div class="honour-row"><span class="honour-name">🥈 ابول کوشکی</span><span class="honour-count">۲ نایب‌قهرمانی</span></div>
+  <div class="honour-row"><span class="honour-name">🥈 ممد گواردیولا</span><span class="honour-count">۱ نایب‌قهرمانی</span></div>
+  <div class="honour-row"><span class="honour-name">🥈 ممد اکو</span><span class="honour-count">۱ نایب‌قهرمانی</span></div>
+  <div class="honour-row"><span class="honour-name">🥈 هیتلر</span><span class="honour-count">۱ نایب‌قهرمانی</span></div>
+ </div>
+
+ <div class="honour-summary">
+  <div class="summary-card">
+   <div class="summary-number">۲۱</div>
+   <div class="summary-label">مجموع قهرمانی‌ها</div>
+  </div>
+
+  <div class="summary-card">
+   <div class="summary-number">۱۱</div>
+   <div class="summary-label">مجموع نایب‌قهرمانی‌ها</div>
+  </div>
+ </div>
+
+ <div class="record">
+  👑 بیشترین قهرمانی:
+  <strong>صاعقه با ۶ عنوان قهرمانی</strong>
+ </div>
+
 </section>
 
 <!-- MANAGEMENT -->
 
 <section class="page" id="management">
+
  <h2 class="section-title">⚜️ مدیریت لیگ</h2>
 
  <div class="manager-card">
@@ -994,6 +914,7 @@ footer strong{color:var(--gold)}
  <a class="social-link" href="https://rubika.ir/League_MajaZi_Classic" target="_blank" rel="noopener">
   📲 کانال اصلی لیگ | @League_MajaZi_Classic
  </a>
+
 </section>
 
 </main>
@@ -1004,6 +925,7 @@ footer strong{color:var(--gold)}
 </footer>
 
 <script>
+
 document.addEventListener("DOMContentLoaded", function () {
 
  const navButtons = document.querySelectorAll(".nav-btn");
@@ -1011,20 +933,21 @@ document.addEventListener("DOMContentLoaded", function () {
 
  function openPage(pageId) {
 
+  const selectedPage = document.getElementById(pageId);
+
+  if (!selectedPage || !selectedPage.classList.contains("page")) {
+   return;
+  }
+
   pages.forEach(function(page) {
    page.classList.remove("active");
   });
-  
 
   navButtons.forEach(function(button) {
    button.classList.remove("active");
   });
 
-  const selectedPage = document.getElementById(pageId);
-
-  if (selectedPage) {
-   selectedPage.classList.add("active");
-  }
+  selectedPage.classList.add("active");
 
   navButtons.forEach(function(button) {
    if (button.dataset.page === pageId) {
@@ -1050,7 +973,9 @@ function showShopContact(card) {
  const contact = card.querySelector(".shop-contact");
  contact.classList.toggle("show");
 }
+
 </script>
 
 </body>
-</html>
+                           </html>
+ 
