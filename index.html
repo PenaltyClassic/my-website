@@ -1,3 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>PENALTY CLASSIC</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+
+:root{
+ --gold:#d8b15a;
+ --gold2:#f4d98d;
+ --bg:#090909;
+ --panel:#151515;
+ --muted:#999;
+ --border:rgba(216,177,90,.10);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+ font-family:'Vazirmatn',Tahoma,sans-serif;
+ background:
+ radial-gradient(ellipse at 50% 0%,rgba(216,177,90,.20),transparent 60%),
+ radial-gradient(ellipse at 10% 55%,rgba(170,125,45,.07),transparent 45%),
+ radial-gradient(ellipse at 90% 85%,rgba(216,177,90,.08),transparent 45%),
+ linear-gradient(145deg,#100e09,#090909 55%,#100d07);
+ color:#fff;
+ min-height:100vh;
+ overflow-x:hidden;
+}
+
+body:before{
+ content:"";
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ z-index:0;
+ background:
+ radial-gradient(circle at 15% 30%,rgba(255,255,255,.025),transparent 25%),
+ radial-gradient(circle at 85% 70%,rgba(216,177,90,.07),transparent 35%);
+ backdrop-filter:blur(8px);
+ -webkit-backdrop-filter:blur(8px);
+}
+
+header,nav,main,footer{position:relative;z-index:1}
+button{font-family:inherit}
+
+header{
+ padding:28px 16px 18px;
+ text-align:center;
+}
+
+.brand{
+ color:var(--gold2);
+ font-size:clamp(25px,6vw,36px);
+ font-weight:900;
+ letter-spacing:2px;
+ text-shadow:0 0 25px rgba(216,177,90,.2);
+}
+
+.subtitle{
+ color:#aaa;
+ font-size:11px;
+ letter-spacing:3px;
+ margin-top:5px;
+}
+
+.header-line{
+ width:85px;
+ height:2px;
+ margin:17px auto 0;
+ background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+
+/* NAVIGATION */
+
+.nav-wrap{
+ position:sticky;
+ top:0;
+ z-index:20;
+ padding:10px 0;
+ background:rgba(9,9,9,.92);
+ backdrop-filter:blur(16px);
+ border-top:1px solid rgba(255,255,255,.04);
+ border-bottom:1px solid var(--border);
+}
+
+.nav{
+ display:flex;
+ gap:9px;
+ overflow-x:auto;
+ padding:0 13px 4px;
+ scrollbar-width:none;
+ -webkit-overflow-scrolling:touch;
+}
+
+.nav::-webkit-scrollbar{display:none}
+
+.nav-btn{
+ flex:0 0 auto;
+ border:1px solid rgba(255,255,255,.09);
+ background:#151515;
+ color:#aaa;
+ padding:10px 17px;
+ border-radius:10px;
+ font-size:12px;
+ font-weight:700;
+ cursor:pointer;
+ transition:background .25s ease,color .25s ease,border .25s ease,transform .25s ease;
+ white-space:nowrap;
+}
+
+.nav-btn:active{transform:scale(.96)}
+
+.nav-btn.active{
+ background:linear-gradient(135deg,#e4c477,#a77b2d);
+ color:#17120a;
+ border-color:#e4c477;
+ box-shadow:0 4px 18px rgba(216,177,90,.18);
+}
+
+/* MAIN */
+
+main{
+ max-width:900px;
+ width:100%;
+ margin:auto;
+ padding:20px 14px 45px;
+}
+
+.page{
+ display:none;
+ animation:pageIn .38s ease both;
+}
+
+.page.active{display:block}
+
+@keyframes pageIn{
+ from{opacity:0;transform:translateY(12px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+.section-title{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ margin:8px 0 19px;
+ color:var(--gold2);
+ font-size:19px;
+ font-weight:900;
+}
+
+.section-title:after{
+ content:"";
+ height:1px;
+ flex:1;
+ background:linear-gradient(90deg,transparent,var(--border));
+}
+
+/* HOME */
+
+.hero{
+ position:relative;
  overflow:hidden;
  border:1px solid var(--border);
  border-radius:19px;
@@ -17,6 +186,78 @@
  font-weight:900;
 }
 
+.hero p{
+ color:#aaa;
+ font-size:12px;
+ margin-top:9px;
+ line-height:2;
+}
+
+.stats-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;
+ margin-top:16px;
+}
+
+.stat-card{
+ min-height:125px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:6px;
+ background:linear-gradient(145deg,#191919,#111);
+ border:1px solid var(--border);
+ border-radius:16px;
+}
+
+.stat-icon{font-size:23px}
+.stat-number{color:var(--gold2);font-size:26px;font-weight:900}
+.stat-label{color:#aaa;font-size:11px}
+
+.home-note{
+ margin-top:16px;
+ padding:15px;
+ background:#141414;
+ border:1px solid rgba(255,255,255,.06);
+ border-radius:13px;
+ color:#aaa;
+ font-size:12px;
+ line-height:2;
+ text-align:center;
+}
+
+/* SHOP */
+
+.shop-intro{
+ text-align:center;
+ color:#aaa;
+ font-size:12px;
+ line-height:2.2;
+ margin:-8px 0 18px;
+}
+
+.shop-card{
+ display:block;
+ width:100%;
+ background:linear-gradient(145deg,#201c13,#111);
+ border:1px solid var(--border);
+ border-radius:15px;
+ padding:20px 14px;
+ margin-bottom:13px;
+ text-align:center;
+ cursor:pointer;
+ transition:.2s;
+}
+
+.shop-card:active{transform:scale(.97)}
+.shop-card h3{color:var(--gold2);font-size:16px;margin-bottom:9px}
+.shop-price{color:#fff;font-size:14px;font-weight:800}
+
+.shop-contact{
+ display:none;
+ margin-top:13px;
  padding:12px;
  background:#111;
  border:1px solid var(--border);
@@ -300,10 +541,258 @@ footer{
  letter-spacing:1px;
 }
 
-  navButtons.forEach(function(button) {
-   if (button.dataset.page === pageId) {
-    button.classList.add("active");
-   }
+footer strong{color:var(--gold)}
+
+@media(min-width:650px){
+ main{padding:28px 22px 55px}
+ .stats-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .nav{justify-content:center}
+ .nav-btn{padding:11px 18px}
+ .honour-section{padding:20px}
+}
+
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{
+  scroll-behavior:auto!important;
+  animation-duration:.01ms!important;
+  transition-duration:.01ms!important;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="brand">🏆 PENALTY CLASSIC</div>
+ <div class="subtitle">THE HOME OF PENALTY FOOTBALL</div>
+ <div class="header-line"></div>
+</header>
+
+<nav class="nav-wrap">
+ <div class="nav" id="navigation">
+  <button class="nav-btn active" data-page="home">🏠صفحه اصلی</button>
+  <button class="nav-btn" data-page="shop">🛒 خرید گل</button>
+  <button class="nav-btn" data-page="matches">🎖️بازی‌های لیگ</button>
+  <button class="nav-btn" data-page="table">📊 جدول لیگ</button>
+  <button class="nav-btn" data-page="news">📢اخبار و اطلاعیه‌ها</button>
+  <button class="nav-btn" data-page="honors">🥇افتخارات</button>
+  <button class="nav-btn" data-page="management">📱مدیریت</button>
+ </div>
+</nav>
+
+<main>
+
+<!-- HOME -->
+
+<section class="page active" id="home">
+ <div class="hero">
+  <div class="hero-icon">⚽</div>
+  <h1>به پنالتی کلاسیک خوش آمدید</h1>
+  <p>رقابت، هیجان و افتخار؛ جایی برای ثبت لحظات فراموش‌نشدنی فوتبال</p>
+ </div>
+
+ <div class="stats-grid">
+  <div class="stat-card">
+   <div class="stat-icon">⚽</div>
+   <div class="stat-number">8</div>
+   <div class="stat-label">تعداد تیم‌ها</div>
+  </div>
+  <div class="stat-card">
+   <div class="stat-icon">🏆</div>
+   <div class="stat-number" style="font-size:18px">لیگ برتر ایران</div>
+   <div class="stat-label">عنوان لیگ</div>
+  </div>
+  <div class="stat-card">
+   <div class="stat-icon">🥇</div>
+   <div class="stat-number">21</div>
+   <div class="stat-label">مجموع قهرمانی‌ها</div>
+  </div>
+  <div class="stat-card">
+   <div class="stat-icon">👑</div>
+   <div class="stat-number">6</div>
+   <div class="stat-label">قهرمانی صاعقه</div>
+  </div>
+ </div>
+
+ <div class="home-note">
+  🏁 رقابت‌های لیگ در جریان است؛ برای مشاهده برنامه بازی‌ها وارد بخش بازی‌های لیگ شوید.
+ </div>
+</section>
+
+<!-- SHOP -->
+
+<section class="page" id="shop">
+ <h2 class="section-title">🛒 لیست خرید | PENALTY CLASSIC</h2>
+ <p class="shop-intro">
+  ⚽ پکیج‌های ویژه گل و سیو
+  <br>
+  برای مشاهده آیدی خرید، روی پکیج موردنظر کلیک کن.
+ </p>
+
+ <div class="shop-card" onclick="showShopContact(this)">
+  <h3>🥅 ۱ گل + ۱ سیو</h3>
+  <div class="shop-price">💰 ۲۰۰ سکه روبیکا</div>
+  <div class="shop-contact">
+   آیدی خرید:
+   <a href="https://rubika.ir/AbolfazlSiyavashi2" target="_blank" rel="noopener">@AbolfazlSiyavashi2</a>
+  </div>
+ </div>
+
+ <div class="shop-card" onclick="showShopContact(this)">
+  <h3>🥅 ۲ گل + ۱ سیو</h3>
+  <div class="shop-price">💰 ۲۵۰ سکه روبیکا</div>
+  <div class="shop-contact">
+   آیدی خرید:
+   <a href="https://rubika.ir/AbolfazlSiyavashi2" target="_blank" rel="noopener">@AbolfazlSiyavashi2</a>
+  </div>
+ </div>
+
+ <div class="shop-card" onclick="showShopContact(this)">
+  <h3>🥅 ۲ گل + ۲ سیو</h3>
+  <div class="shop-price">💰 ۳۰۰ سکه روبیکا</div>
+  <div class="shop-contact">
+   آیدی خرید:
+   <a href="https://rubika.ir/AbolfazlSiyavashi2" target="_blank" rel="noopener">@AbolfazlSiyavashi2</a>
+  </div>
+ </div>
+</section>
+
+<!-- LEAGUE MATCHES -->
+
+<section class="page" id="matches">
+ <h2 class="section-title">⚽ بازی‌های لیگ</h2>
+
+ <div class="week-card">
+  <div class="week-title">هفته اول</div>
+  <div class="fixture"><span class="fixture-team">‌‌تراکتور</span><span class="fixture-vs">VS</span><span class="fixture-team">ذوب‌آهن</span></div>
+  <div class="fixture"><span class="fixture-team">آلومینیوم</span><span class="fixture-vs">VS</span><span class="fixture-team">استقلال</span></div>
+  <div class="fixture"><span class="fixture-team">ملوان</span><span class="fixture-vs">VS</span><span class="fixture-team">فولاد</span></div>
+  <div class="fixture"><span class="fixture-team">پرسپولیس</span><span class="fixture-vs">VS</span><span class="fixture-team">گل‌گهر</span></div>
+ </div>
+
+ <div class="week-card">
+  <div class="week-title">هفته دوم</div>
+  <div class="fixture"><span class="fixture-team">استقلال</span><span class="fixture-vs">VS</span><span class="fixture-team">تراکتور</span></div>
+  <div class="fixture"><span class="fixture-team">فولاد</span><span class="fixture-vs">VS</span><span class="fixture-team">ذوب‌آهن</span></div>
+  <div class="fixture"><span class="fixture-team">گل‌گهر</span><span class="fixture-vs">VS</span><span class="fixture-team">آلومینیوم</span></div>
+  <div class="fixture"><span class="fixture-team">پرسپولیس</span><span class="fixture-vs">VS</span><span class="fixture-team">ملوان</span></div>
+ </div>
+
+ <div class="week-card">
+  <div class="week-title">هفته سوم</div>
+  <div class="fixture"><span class="fixture-team">تراکتور</span><span class="fixture-vs">VS</span><span class="fixture-team">فولاد</span></div>
+  <div class="fixture"><span class="fixture-team">استقلال</span><span class="fixture-vs">VS</span><span class="fixture-team">گل‌گهر</span></div>
+  <div class="fixture"><span class="fixture-team">ذوب‌آهن</span><span class="fixture-vs">VS</span><span class="fixture-team">پرسپولیس</span></div>
+  <div class="fixture"><span class="fixture-team">آلومینیوم</span><span class="fixture-vs">VS</span><span class="fixture-team">ملوان</span></div>
+ </div>
+
+ <div class="week-card">
+  <div class="week-title">هفته چهارم</div>
+  <div class="fixture"><span class="fixture-team">گل‌گهر</span><span class="fixture-vs">VS</span><span class="fixture-team">تراکتور</span></div>
+  <div class="fixture"><span class="fixture-team">پرسپولیس</span><span class="fixture-vs">VS</span><span class="fixture-team">فولاد</span></div>
+  <div class="fixture"><span class="fixture-team">ملوان</span><span class="fixture-vs">VS</span><span class="fixture-team">استقلال</span></div>
+  <div class="fixture"><span class="fixture-team">آلومینیوم</span><span class="fixture-vs">VS</span><span class="fixture-team">ذوب‌آهن</span></div>
+ </div>
+
+ <div class="week-card">
+  <div class="week-title">هفته پنجم</div>
+  <div class="fixture"><span class="fixture-team">تراکتور</span><span class="fixture-vs">VS</span><span class="fixture-team">پرسپولیس</span></div>
+  <div class="fixture"><span class="fixture-team">گل‌گهر</span><span class="fixture-vs">VS</span><span class="fixture-team">ملوان</span></div>
+  <div class="fixture"><span class="fixture-team">فولاد</span><span class="fixture-vs">VS</span><span class="fixture-team">آلومینیوم</span></div>
+  <div class="fixture"><span class="fixture-team">استقلال</span><span class="fixture-vs">VS</span><span class="fixture-team">ذوب‌آهن</span></div>
+ </div>
+
+ <h2 class="playoff-title">🏆 مرحله نیمه‌نهایی</h2>
+
+ <div class="playoff-card">
+  <div class="playoff-label">SEMI FINAL • MATCH 01</div>
+  <div class="playoff-teams"><span class="question-mark">؟</span><span class="playoff-vs">VS</span><span class="question-mark">؟</span></div>
+ </div>
+
+ <div class="playoff-card">
+  <div class="playoff-label">SEMI FINAL • MATCH 02</div>
+  <div class="playoff-teams"><span class="question-mark">؟</span><span class="playoff-vs">VS</span><span class="question-mark">؟</span></div>
+ </div>
+
+ <h2 class="playoff-title">👑 فینال بزرگ</h2>
+
+ <div class="playoff-card">
+  <div class="playoff-label">GRAND FINAL</div>
+  <div class="playoff-teams"><span class="question-mark">؟</span><span class="playoff-vs">VS</span><span class="question-mark">؟</span></div>
+ </div>
+</section>
+
+<!-- LEAGUE TABLE -->
+
+<section class="page" id="table">
+
+ <h2 class="section-title">📊 جدول لیگ</h2>
+
+ <div class="table-wrapper">
+  <table class="league-table">
+   <thead>
+    <tr>
+     <th>رتبه</th>
+     <th>نام تیم</th>
+     <th>بازی</th>
+     <th>امتیاز</th>
+     <th>تفاضل</th>
+    </tr>
+   </thead>
+
+   <tbody>
+    <tr><td>۱</td><td>پرسپولیس</td><td>۰</td><td>۰</td><td>۰</td></tr>
+    <tr><td>۲</td><td>استقلال</td><td>۰</td><td>۰</td><td>۰</td></tr>
+    <tr><td>۳</td><td>سپاهان</td><td>۰</td><td>۰</td><td>۰</td></tr>
+    <tr><td>۴</td><td>تراکتور</td><td>۰</td><td>۰</td><td>۰</td></tr>
+    <tr><td>۵</td><td>فولاد</td><td>۰</td><td>۰</td><td>۰</td></tr>
+    <tr><td>۶</td><td>ملوان</td><td>۰</td><td>۰</td><td>۰</td></tr>
+    <tr><td>۷</td><td>نساجی</td><td>۰</td><td>۰</td><td>۰</td></tr>
+    <tr><td>۸</td><td>آلومینیوم</td><td>۰</td><td>۰</td><td>۰</td></tr>
+   </tbody>
+  </table>
+ </div>
+
+ <div class="table-note">
+  🏆 جدول رده‌بندی PENALTY CLASSIC
+  <br>
+  آمار تیم‌ها با توجه به نتایج مسابقات به‌روزرسانی می‌شود.
+ </div>
+</section>
+
+<!-- NEWS -->
+
+<section class="page" id="news">
+ <h2 class="section-title">📰 اخبار و اطلاعیه‌ها</h2>
+
+ <div class="news-card">
+  <h3>🏆قهرمانی هیتلر</h3>
+  <p>هیتلر با کسب این قهرمانی جدید، تعداد قهرمانی خودش را به عدد 2 رساند</p>
+ </div>
+
+ <div class="news-card">
+  <h3>⚽ آغاز رقابت‌های لیگ</h3>
+  <p>برنامه پنج هفته ابتدایی لیگ مشخص شده است. برای مشاهده مسابقات به بخش بازی‌های لیگ مراجعه کنید.</p>
+ </div>
+
+ <div class="news-card">
+  <h3>👑 نزدیک شدن به مرحله نهایی</h3>
+  <p>رقابت برای صعود به مرحله نیمه‌نهایی و رسیدن به فینال ادامه دارد.</p>
+ </div>
+</section>
+
+<!-- HONOURS -->
+
+<section class="page" id="honors">
+ <div class="honour-hero">
+  <h2>🏆 HONOURS LIST</h2>
+  <p>PENALTY CLASSIC</p>
+ </div>
+
+ <div class="honour-section">
+  <div class="honour-heading">🥇 قهرمانی‌ها</div>
+     }
   });
 
   window.scrollTo({
@@ -327,4 +816,5 @@ function showShopContact(card) {
 </script>
 
 </body>
-</html>
+ </html>
+  
